@@ -28,7 +28,13 @@ async function listTargetProcesses(target, { execute = run, platform = process.p
   return stdout.split(/\r?\n/).flatMap(line => {
     const match = line.match(/^\s*(\d+)\s+(\d+)\s+((?:\S+\s+){4}\S+)\s+(.+)$/);
     if (!match || Number(match[2]) !== process.getuid() || Number(match[1]) === process.pid) return [];
-    return matchesExecutable(match[4], target, platform) ? [{ pid: Number(match[1]), created: match[3], executable: match[4] }] : [];
+    let executable = match[4];
+    if (!matchesExecutable(executable, target, platform)) {
+      if (!path.isAbsolute(executable)) return [];
+      try { executable = fs.realpathSync.native(executable); } catch { return []; }
+      if (!matchesExecutable(executable, target, platform)) return [];
+    }
+    return [{ pid: Number(match[1]), created: match[3], executable }];
   });
 }
 

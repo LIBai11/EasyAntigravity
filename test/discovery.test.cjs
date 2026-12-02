@@ -113,6 +113,8 @@ test('validateExecutablePath and custom discovery reject directories and non-exe
 
 test('macOS recognizes the selected executable while EasyAntigravity is running', { skip: process.platform !== 'darwin' }, async t => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'easyag-process-'));
+  const alias = path.join(dir, 'alias');
+  fs.symlinkSync(dir, alias);
   const launcher = path.join(dir, 'EasyAntigravity');
   const appExe = path.join(dir, 'Antigravity');
   for (const exe of [launcher, appExe]) fs.copyFileSync('/bin/sleep', exe);
@@ -134,6 +136,6 @@ test('macOS recognizes the selected executable while EasyAntigravity is running'
   const settings = { customHubPath: appExe };
   await start(launcher);
   assert.equal(await detectRunningTarget('hub', settings), null);
-  await start(appExe);
+  await start(path.join(alias, 'Antigravity'));
   assert.equal((await detectRunningTarget('hub', settings))?.appExe, appExe);
 });
