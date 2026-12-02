@@ -4,11 +4,11 @@
   "dictVersion": "2026-11-29-ag236",
   "dicts": {
     "ui_v2.json": {
-      "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/dicts/ui_v2.json",
+      "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/dicts/ui_v2.json",
       "sha256": "e403ada195c3dc1d3baf9baf6dc13e5bb137fe544c7b5fe1e87382001fd8d0c3"
     },
     "common.json": {
-      "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/dicts/common.json",
+      "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/dicts/common.json",
       "sha256": "129d92cb64e682bb4751c4f51b4e8376a0d5dc00f7a614ba3a41041fbaacc96e"
     }
   },
@@ -16,111 +16,111 @@
     "version": "4.0.8",
     "files": {
       "server.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/server.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/server.js",
         "sha256": "df02d94f17ad9b4aed1870f425c2bb0b9a23a4c41809d74cac3e2ce11cc52abd"
       },
       "index.html": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/index.html",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/index.html",
         "sha256": "97a9c8cb453696d1ed270f61bd097a3835d26f6d8161c196ab3692081b79ea95"
       },
       "core/events.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/core/events.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/core/events.js",
         "sha256": "7645043b2efb0006ead9a8b7474f902b81048973c625c0ac84d3b8d6db63fbd9"
       },
       "core/session.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/core/session.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/core/session.js",
         "sha256": "999090812f72b03b24f22518609fb531ccbb5f9ab39669ff40a2817f11beb128"
       },
       "core/settings.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/core/settings.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/core/settings.js",
         "sha256": "2736d98e7cc8e71e1b9b077f299865889587256f894de854953fcb049be18560"
       },
       "core/storage.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/core/storage.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/core/storage.js",
         "sha256": "38614c8f242b7d980eefded74b588f84c0f82963b09e0fca8c7dea644d2251c0"
       },
       "features/context-monitor.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/features/context-monitor.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/features/context-monitor.js",
         "sha256": "bfe42ec9870d16be93367d451ab528cbd53bba4585823e844d2ffb42d134f7d4"
       },
       "features/context-widget.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/features/context-widget.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/features/context-widget.js",
         "sha256": "06f2698b00400939bd6257b972ffd3c7279415b04cf3f24302e71266ea24b816"
       },
       "features/conversation-context.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/features/conversation-context.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/features/conversation-context.js",
         "sha256": "3d468e94b425d81987f904c03fec40671583b4efc0ecdf632ad6a4b36d5a7f65"
       },
       "features/conversation-db-context.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/features/conversation-db-context.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/features/conversation-db-context.js",
         "sha256": "635cf7c27dba1d80c4287762c9189137d2e4a5ce04c016ad69a48477ebf50485"
       },
       "features/i18n.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/features/i18n.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/features/i18n.js",
         "sha256": "92b7aa552b5a9458a5768982d93adaed8c6d6c74d3c7b6dd720aebceeba76a65"
       },
       "features/proxy.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/features/proxy.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/features/proxy.js",
         "sha256": "8157674c278aeea48694f8f8b068d69578e4dae8bd579ad7bfb31883f319ca4e"
       },
       "features/transcript-context.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/features/transcript-context.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/features/transcript-context.js",
         "sha256": "c2958f6c3ce51acc5212e82953feb21072018903d4d46b0359b0f164a7ee78e0"
       },
       "features/updater.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/features/updater.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/features/updater.js",
         "sha256": "f2607b3fca7fe6236d16aa3a57523f5c4a890f8b77603b682bc233153c563c4a"
       },
       "adapters/desktop/cdp.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/adapters/desktop/cdp.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/adapters/desktop/cdp.js",
         "sha256": "a827f306a3cbaec473289c3216f5d9f6eccf41424fc5d54cea88e915bc195a40"
       },
       "adapters/desktop/discovery.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/adapters/desktop/discovery.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/adapters/desktop/discovery.js",
         "sha256": "6d88b616be548708559358dc4d38c67697313f14393ecc41120e8e70c64bda1e"
       },
       "adapters/desktop/index.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/adapters/desktop/index.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/adapters/desktop/index.js",
         "sha256": "29421ce70ac3b26c2443b7eefd25271c2d111e85a9164af73f4c3889b8f2d040"
       },
       "adapters/desktop/process-control.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/adapters/desktop/process-control.js",
-        "sha256": "ad3486ad58aaf827d2fc8b809f579240d934e3c88c97e90a5c79969d2c181c17"
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/adapters/desktop/process-control.js",
+        "sha256": "2b15bf950fc97febb6b5eb48787855e00ee236fba4fbf3c38952c2b7bb172a85"
       },
       "adapters/desktop/language-service.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/adapters/desktop/language-service.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/adapters/desktop/language-service.js",
         "sha256": "af56e1683b72d80cbd345d59b8a2761079fbcf5c8ef6bbeea1d22129de8c7f23"
       },
       "adapters/desktop/language-service-discovery.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/adapters/desktop/language-service-discovery.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/adapters/desktop/language-service-discovery.js",
         "sha256": "2f254fe89cffeb6c3a54584d436ede2a3f0043ae244318d73ec8c053bce4df78"
       },
       "adapters/desktop/renderer.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/adapters/desktop/renderer.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/adapters/desktop/renderer.js",
         "sha256": "ea1cf88d1f8e2b553b9abc8a1b389dfd6510f9e7a8adbe8fc384486ffc6de35d"
       },
       "desktop/api.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/desktop/api.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/desktop/api.js",
         "sha256": "63a00f02ac30a2b0674429e73edd722026686ead999e701ecd5885233fa5d168"
       },
       "desktop/application.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/desktop/application.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/desktop/application.js",
         "sha256": "1d07e48c69662f40fb696974f92ce2b5aa55948caf985980f348eff3267c9e23"
       },
       "desktop/host.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/desktop/host.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/desktop/host.js",
         "sha256": "ef3822403b7580e618dc5bb35e3cd0a76c1ab7b748e68f21d62432be9e90e496"
       },
       "ui/api.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/ui/api.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/ui/api.js",
         "sha256": "85e83642db1c345b2ca51c742ce294fdd7da3bb858adfd0c6969190bfa2d5aea"
       },
       "ui/launcher.css": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/ui/launcher.css",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/ui/launcher.css",
         "sha256": "79376403f3112ef47e643c65969d1af87ef428c1b7ee822dd11a37cdacd7fc81"
       },
       "ui/launcher.js": {
-        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/f000512ce9d18bb8be6f79bd28ce7830cc887fae/ui/launcher.js",
+        "url": "https://raw.githubusercontent.com/LIBai11/EasyAntigravity/7a27c06b7e9a0b542baad0e86063919258ef21ca/ui/launcher.js",
         "sha256": "2b9fb834926e0da986c917a9a6104994f7ddf493c95ef8d78a16edda1609889e"
       }
     }
