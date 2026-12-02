@@ -4,6 +4,7 @@ const os = require('node:os');
 const { execFile, execFileSync } = require('node:child_process');
 const { promisify } = require('node:util');
 const run = promisify(execFile);
+const { canonicalTarget, listTargetProcesses } = require('./process-control');
 
 function normalizePath(value) {
   if (!value || process.platform !== 'win32') return value;
@@ -278,14 +279,22 @@ function resolveTarget(preference = 'auto', settings = {}) {
 }
 
 async function desktopRunning(target = 'hub') {
+  const id = typeof target === 'string' ? target : target.id;
   try {
+    if (process.platform === 'darwin') {
+      const installation = typeof target === 'string' ? discoverDesktop(id) : target;
+      if (!installation.exists) return false;
+      const resolved = canonicalTarget(installation);
+      const processes = await listTargetProcesses(resolved);
+      return processes.some(row => row.executable === resolved.appExe);
+    }
     if (process.platform === 'win32') {
-      const imageName = target === 'ide' ? 'Antigravity IDE.exe' : 'Antigravity.exe';
+      const imageName = id === 'ide' ? 'Antigravity IDE.exe' : 'Antigravity.exe';
       const { stdout } = await run('tasklist.exe', ['/FI', `IMAGENAME eq ${imageName}`, '/FO', 'CSV', '/NH'], { windowsHide: true, timeout: 4000 });
-      const pattern = target === 'ide' ? /"Antigravity IDE\.exe"/i : /"Antigravity\.exe"/i;
+      const pattern = id === 'ide' ? /"Antigravity IDE\.exe"/i : /"Antigravity\.exe"/i;
       return pattern.test(stdout);
     }
-    const processName = target === 'ide' ? 'Antigravity IDE' : 'Antigravity';
+    const processName = id === 'ide' ? 'Antigravity IDE' : 'Antigravity';
     const { stdout } = await run('pgrep', ['-f', processName], { timeout: 4000 });
     return /^\d+/m.test(stdout);
   } catch { return false; }
@@ -294,15 +303,15 @@ async function desktopRunning(target = 'hub') {
 async function detectRunningTarget(preferred = 'auto', settings = {}) {
   const targets = discoverAllTargets(settings);
   if (preferred === 'ide') {
-    if (await desktopRunning('ide')) return targets.ide;
+    if (await desktopRunning(targets.ide)) return targets.ide;
     return null;
   }
   if (preferred === 'hub') {
-    if (await desktopRunning('hub')) return targets.hub;
+    if (await desktopRunning(targets.hub)) return targets.hub;
     return null;
   }
-  if (await desktopRunning('hub')) return targets.hub;
-  if (await desktopRunning('ide')) return targets.ide;
+  if (await desktopRunning(targets.hub)) return targets.hub;
+  if (await desktopRunning(targets.ide)) return targets.ide;
   return null;
 }
 

@@ -1,6 +1,6 @@
 [package]
 name = "easyantigravity"
-version = "4.0.7"
+version = "4.0.8"
 edition = "2021"
 description = "EasyAntigravity Lite - TUN-free process proxy, reversible DOM localization and context ring"
 

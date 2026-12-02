@@ -256,7 +256,7 @@ class CdpHub {
   async findTargets() {
     const activePort = this.readActivePort();
     const candidates = this.pinnedPort
-      ? [this.port, ...(activePort && activePort !== this.port ? [activePort] : [])]
+      ? [this.port]
       : [...(activePort && activePort !== this.port ? [activePort] : []), this.port];
     let lastError;
     for (const port of candidates) {
@@ -379,7 +379,17 @@ class CdpHub {
       }
       this.status.cdpError = targets.length ? '' : '等待 AG 页面';
     } catch (error) {
-      this.status.cdpError = error.message;
+      if (error.code === 'ECONNREFUSED') {
+        if (!this.pinnedPort) {
+          this.status.cdpError = '当前窗口未连接。请保存任务、退出 Antigravity，再从 EasyAG 启动。';
+        } else if (Date.now() - this.startedAt < 15000) {
+          this.status.cdpError = '等待 AG 页面';
+        } else {
+          this.status.cdpError = `无法连接启动时指定的本地端口 ${this.port}`;
+        }
+      } else {
+        this.status.cdpError = error.message;
+      }
     } finally {
       this.busy = false;
       this.status.cdpSockets = [...this.sessions.values()].filter(connection => connection.connected).length;
@@ -390,6 +400,7 @@ class CdpHub {
   start() {
     if (this.running) return;
     this.running = true;
+    this.startedAt = Date.now();
     this.status.cdpLoopRunning = true;
     void this.tick();
     this.timer = setInterval(() => {

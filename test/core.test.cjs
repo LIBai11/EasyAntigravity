@@ -88,13 +88,13 @@ test('Settings validate values and lock port only while running', () => {
   assert.throws(() => normalizeSettings({ enableContextMonitor: 'true' }));
   assert.throws(() => normalizeSettings({ enableProxy: 'true' }));
   const normalized = normalizeSettings({ port: 7897, enableI18n: false, enableContextMonitor: true });
-  assert.deepEqual(normalized, { port: 7897, enableI18n: false, enableContextMonitor: true, enableProxy: true, targetApp: 'auto', customHubPath: '', customIdePath: '' });
+  assert.deepEqual(normalized, { port: 7897, enableI18n: false, enableContextMonitor: true, enableProxy: false, targetApp: 'auto', customHubPath: '', customIdePath: '' });
   assert.throws(() => normalizeSettings({ customHubPath: 123 }));
   assert.throws(() => normalizeSettings({ customIdePath: true }));
   assert.throws(() => assertLaunchSettingsMutable({ customHubPath: 'D:\\custom' }, normalized, 'running'));
   assert.doesNotThrow(() => assertLaunchSettingsMutable({ customHubPath: 'D:\\custom' }, normalized, 'idle'));
-  assert.throws(() => assertLaunchSettingsMutable({ enableProxy: false }, normalized, 'running'));
-  assert.doesNotThrow(() => assertLaunchSettingsMutable({ enableProxy: false }, normalized, 'idle'));
+  assert.throws(() => assertLaunchSettingsMutable({ enableProxy: true }, normalized, 'running'));
+  assert.doesNotThrow(() => assertLaunchSettingsMutable({ enableProxy: true }, normalized, 'idle'));
 test('buildProxyLaunch respects enableProxy=false for direct connection', () => {
   const { buildProxyLaunch } = require('../features/proxy');
   const direct = buildProxyLaunch(7890, 9333, { CUSTOM: '1' }, false);
@@ -117,7 +117,7 @@ test('Session supports selecting Antigravity IDE and handles target-specific lau
   const child = new EventEmitter();
   child.pid = 456; child.exitCode = null; child.kill = () => calls.push('kill');
   const session = new Session({
-    settings: { get: () => ({ port: 7890, enableI18n: true, enableContextMonitor: true, targetApp: 'ide' }) },
+    settings: { get: () => ({ port: 7890, enableI18n: true, enableContextMonitor: true, enableProxy: true, targetApp: 'ide' }) },
     desktop: {
       resolveTarget: () => ({ id: 'ide', name: 'Antigravity IDE', exists: true, appExe: 'Antigravity IDE.exe', capabilities: { cdp: false } }),
       running: async () => false
@@ -229,7 +229,8 @@ test('Updater verifies SHA-256 for dictionary and runtime overlays and supports 
     rootDir, dataDir,
     settings: { get: () => ({ port: 7890 }) },
     events: { log() {}, publish() {} },
-    fetchBytes: async url => {
+    fetchBytes: async (url, port) => {
+      assert.equal(port, undefined);
       if (!files.has(url)) throw new Error('404 ' + url);
       return files.get(url);
     },

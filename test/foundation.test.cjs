@@ -50,7 +50,7 @@ async function start() {
     assert.equal(status.port, 7890);
     assert.equal(status.enableI18n, true);
     assert.equal(status.enableContextMonitor, true);
-    assert.equal(status.enableProxy, true);
+    assert.equal(status.enableProxy, false);
     assert.ok(status.dictEntries > 100, '词典应已加载');
 
     for (const removedRoute of ['/api/pilot/project', '/api/pilot/global', '/api/danger-rules', '/api/kb', '/api/injected', '/api/agent-event', '/capsule.html']) {

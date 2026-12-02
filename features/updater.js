@@ -7,7 +7,7 @@ const { createHash } = require('node:crypto');
 const { readJson, writeJson } = require('../core/storage');
 const { DICT_FILES } = require('./i18n');
 
-const DEFAULT_MANIFEST_URL = 'https://raw.githubusercontent.com/DSDS-CMHL/EasyAntigravity/main/update-manifest.json';
+const DEFAULT_MANIFEST_URL = 'https://raw.githubusercontent.com/LIBai11/EasyAntigravity/main/update-manifest.json';
 const MAX_DOWNLOAD_BYTES = 8 * 1024 * 1024;
 const ALLOWED_RUNTIME_PREFIXES = ['core/', 'features/', 'adapters/', 'desktop/', 'ui/', 'dicts/'];
 const ALLOWED_RUNTIME_ROOT_FILES = new Set(['server.js', 'index.html']);
@@ -229,7 +229,8 @@ class Updater {
     if (this.busy) throw new Error('正在检查热更新，请稍候');
     this.busy = true;
     try {
-      const port = this.settings.get().port;
+      const settings = this.settings.get();
+      const port = settings.enableProxy ? settings.port : undefined;
       const url = manifestUrl || process.env.EASYAG_UPDATE_URL || DEFAULT_MANIFEST_URL;
       const rawManifest = await this.fetchBytes(url, port);
       let manifest;

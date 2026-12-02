@@ -3,6 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { spawn } = require('node:child_process');
+const { once } = require('node:events');
 const {
   normalizePath,
   validateExecutablePath,
@@ -107,4 +109,31 @@ test('validateExecutablePath and custom discovery reject directories and non-exe
   const ideWithDir = discoverIde(dir);
   assert.equal(ideWithDir.exists, false);
   assert.equal(ideWithDir.isCustom, true);
+});
+
+test('macOS recognizes the selected executable while EasyAntigravity is running', { skip: process.platform !== 'darwin' }, async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'easyag-process-'));
+  const launcher = path.join(dir, 'EasyAntigravity');
+  const appExe = path.join(dir, 'Antigravity');
+  for (const exe of [launcher, appExe]) fs.copyFileSync('/bin/sleep', exe);
+  const children = [];
+  t.after(async () => {
+    for (const child of children) {
+      if (child.exitCode !== null || child.signalCode !== null) continue;
+      const done = once(child, 'exit');
+      child.kill();
+      await done;
+    }
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+  const start = async exe => {
+    const child = spawn(exe, ['30']);
+    children.push(child);
+    await once(child, 'spawn');
+  };
+  const settings = { customHubPath: appExe };
+  await start(launcher);
+  assert.equal(await detectRunningTarget('hub', settings), null);
+  await start(appExe);
+  assert.equal((await detectRunningTarget('hub', settings))?.appExe, appExe);
 });

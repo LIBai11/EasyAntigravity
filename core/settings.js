@@ -4,7 +4,7 @@ const DEFAULTS = Object.freeze({
   port: 7890,
   enableI18n: true,
   enableContextMonitor: true,
-  enableProxy: true,
+  enableProxy: false,
   targetApp: 'auto',
   customHubPath: '',
   customIdePath: ''

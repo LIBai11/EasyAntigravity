@@ -45,7 +45,7 @@ class Session {
     try {
       const target = this.resolveTarget();
       if (!target.exists) throw Object.assign(new Error(`未找到 ${target.name}: ` + target.appExe), { code: 'TARGET_NOT_FOUND' });
-      const isRunning = await this.desktop.running(target.id);
+      const isRunning = await this.desktop.running(target);
       if (isRunning) throw Object.assign(new Error(`检测到已有 ${target.name} 进程，请先退出；如窗口已经关闭，可清理后重新启动。`), { code: 'PROCESS_CONFLICT' });
       if (this.closed || generation !== this.generation) throw new Error('启动已取消');
       const settings = this.settings.get();
@@ -120,7 +120,7 @@ class Session {
       if (!result?.ok) throw new Error('仍有进程未退出，已停止重新启动，请检查权限或稍后重试');
       if (this.closed || generation !== this.generation) throw new Error('清理已取消');
       // Keep the normal running preflight; never bypass verification after cleanup.
-      if (await this.desktop.running(target.id)) throw new Error('仍检测到同名进程，已停止重新启动');
+      if (await this.desktop.running(target)) throw new Error('应用仍在运行，已停止重新启动');
       this.activeTarget = null;
       this.events.log('SYSTEM', `${target.name} 进程已清理，正在重新启动`, 'tag-proxy');
       this.change('idle');
@@ -151,13 +151,13 @@ class Session {
     if (runningTarget.capabilities?.cdp !== false) {
       this.cdp.start();
     }
-    this.events.log('SYSTEM', `已连接现有 ${runningTarget.name} 实例`, 'tag-proxy');
+    this.events.log('SYSTEM', `检测到已打开的 ${runningTarget.name}`, 'tag-proxy');
     const monitorGeneration = this.generation;
     this.monitor = setInterval(async () => {
       if (this.monitoring || this.closed) return;
       this.monitoring = true;
       try {
-        const running = await this.desktop.running(runningTarget.id);
+        const running = await this.desktop.running(runningTarget);
         if (monitorGeneration === this.generation && !this.closed && !running) await this.finish(`${runningTarget.name} 已关闭`);
       } finally { this.monitoring = false; }
     }, 3000);

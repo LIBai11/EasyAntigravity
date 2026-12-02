@@ -6,7 +6,9 @@
 
 <p align="center">免 TUN 代理 · 可逆界面汉化 · 上下文圆环</p>
 
-EasyAG 是 Antigravity 的轻量启动器，支持桌面版与 IDE 启动选择。当前发行版本为 **4.0.7 Lite**，完整更新内容见 [发布说明](docs/RELEASE-v4.0.7.md)。
+本 fork 适配 macOS 上的 **Antigravity 桌面版 2.37.0**。EasyAG 4.0.8 默认开启界面汉化，使用直连网络。首次使用时请先保存任务，正常退出 Antigravity，再打开 EasyAntigravity 并点击「启动 Antigravity」。下次仍从 EasyAntigravity 启动即可。
+
+macOS 启动检测按应用的可执行文件路径匹配。已从原图标启动的窗口会提示需要从 EasyAG 重开。词典与运行时更新从本 fork 获取。
 
 ## 功能
 
@@ -22,14 +24,14 @@ EasyAG 是 Antigravity 的轻量启动器，支持桌面版与 IDE 启动选择�
 
 ## 下载与使用
 
-1. 在 [Releases](https://github.com/DSDS-CMHL/EasyAntigravity/releases) 下载对应系统的完整包。
+1. 在本 fork 的 [Actions](https://github.com/LIBai11/EasyAntigravity/actions/workflows/tauri-ci.yml) 选择成功的构建，下载对应系统的完整包。
 2. Windows 完整解压后运行 `EasyAntigravity.exe`，保留同目录 `easyag-node.exe` 和 `backend` 文件夹；macOS 解压后打开应用。
-3. 打开自己的代理客户端，选择对应 HTTP / Mixed 端口，或关闭免 TUN 代理使用直连。
+3. 默认使用直连。需要代理时打开免 TUN 代理，选择 HTTP / Mixed 端口。
 4. 选择桌面版或 IDE，点击启动。若程序已经打开，请保存工作并退出，再通过 EasyAG 启动。
 
 从托盘或顶部菜单栏选择“退出应用”可彻底退出 EasyAG。详细使用方式见 [便携版说明](docs/PORTABLE.md)。
 
-已有 Windows Lite 版用户可点击“检查更新”，完成后从托盘彻底退出 EasyAG 再打开，无需重新下载。
+首次从上游切换到本 fork 需要替换 EasyAntigravity 应用。此后可点击「检查更新」获取本 fork 的运行时和词典更新。
 
 macOS Apple Silicon / Intel 包仍为 Beta，未经过 Apple 公证。要获得 Dock 修复，需要下载完整包并替换整个应用。本次后台、界面与词典更新也支持 macOS Lite 热更新；检查更新按钮无法使用时，请下载完整包。
 

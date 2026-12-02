@@ -67,7 +67,7 @@ function renderPhase(next, targetName = activeTargetName) {
   if (element('proxyToggle')) element('proxyToggle').disabled = locked;
   document.querySelectorAll('[data-target]').forEach(control => { control.disabled = locked; });
   if (element('editPathBtn')) element('editPathBtn').disabled = locked;
-  const proxyEnabled = element('proxyToggle') ? element('proxyToggle').checked : true;
+  const proxyEnabled = element('proxyToggle')?.checked === true;
   document.querySelectorAll('[data-port]').forEach(control => { control.disabled = locked || !proxyEnabled; });
   element('proxyPortInput').disabled = locked || !proxyEnabled;
 
@@ -213,17 +213,17 @@ function loadSettings(status) {
     currentTargets = status.targets;
   }
   element('proxyPortInput').value = status.port;
-  if (element('proxyToggle')) element('proxyToggle').checked = status.enableProxy !== false;
+  if (element('proxyToggle')) element('proxyToggle').checked = status.enableProxy === true;
   element('i18nToggle').checked = status.enableI18n;
   element('contextMonitorToggle').checked = status.enableContextMonitor;
-  updateProxyUi(status.enableProxy !== false);
+  updateProxyUi(status.enableProxy === true);
   renderStatus(status);
 }
 
 function persistSettings() {
   const payload = {
     port: Number(element('proxyPortInput').value),
-    enableProxy: element('proxyToggle') ? element('proxyToggle').checked : true,
+    enableProxy: element('proxyToggle')?.checked === true,
     enableI18n: element('i18nToggle').checked,
     enableContextMonitor: element('contextMonitorToggle').checked,
     targetApp: activeTarget

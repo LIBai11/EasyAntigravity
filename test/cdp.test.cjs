@@ -158,3 +158,19 @@ test('pinnedPort ignores stale DevToolsActivePort pointing to occupied port', as
   assert.equal(targets.length, 1);
   assert.ok(targets[0].webSocketDebuggerUrl.includes(`:${ag.address().port}/`));
 });
+
+test('a closed port reports startup progress separately from an existing disconnected window', async t => {
+  const refusal = Object.assign(new Error('connection refused'), { code: 'ECONNREFUSED' });
+  const hub = new CdpHub({ discover: async () => { throw refusal; } });
+  t.after(() => hub.stop());
+  hub.pinnedPort = true;
+  hub.start();
+  await hub.tick();
+  assert.equal(hub.status.cdpError, '等待 AG 页面');
+  hub.startedAt -= 20000;
+  await hub.tick();
+  assert.match(hub.status.cdpError, /本地端口/);
+  hub.pinnedPort = false;
+  await hub.tick();
+  assert.match(hub.status.cdpError, /再从 EasyAG 启动/);
+});
